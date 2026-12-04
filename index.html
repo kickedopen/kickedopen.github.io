@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KickedOpen — booking, chat and site, checked weekly</title>
+  <meta name="description" content="KickedOpen checks the pages your customers use to reach you every week, and tells you in writing what broke and what we fixed. Book a call to start with Operations.">
+  <style>
+    :root {
+      --paper: #f4efe6;
+      --ink: #1c1915;
+      --muted: #5c564c;
+      --line: #d7cfc2;
+      --card: #fffdf8;
+      --brick: #8c2f1b;
+      --brick-hover: #6f2415;
+      --pine: #1f5c45;
+      --navy: #2a4a7a;
+      --banner: #f3e2c8;
+      --banner-line: #e0c58a;
+      --banner-ink: #5c3b08;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.5 "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", serif;
+    }
+    a { color: var(--brick); }
+    a:focus-visible, .btn:focus-visible {
+      outline: 2px solid var(--brick);
+      outline-offset: 2px;
+    }
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+    header.site {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem 1rem;
+      padding-top: 2rem;
+      padding-bottom: 0.5rem;
+    }
+    .logo {
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 1rem;
+      align-items: center;
+    }
+    nav a { color: var(--ink); text-decoration: none; font-size: 0.95rem; }
+    nav a:hover { color: var(--brick); }
+    .btn {
+      display: inline-block;
+      background: var(--brick);
+      color: #fffdf8;
+      border: 2px solid var(--brick);
+      padding: 0.7rem 1.1rem;
+      min-height: 44px;
+      text-decoration: none;
+      line-height: 1.2;
+    }
+    .btn:hover { background: var(--brick-hover); border-color: var(--brick-hover); color: #fffdf8; }
+    .btn-nav { padding: 0.55rem 0.9rem; }
+    h1 {
+      font-size: 1.6rem;
+      line-height: 1.25;
+      font-weight: 600;
+      margin: 1.5rem 0 0.6rem;
+    }
+    h2 {
+      font-size: 1.15rem;
+      line-height: 1.3;
+      font-weight: 600;
+      margin: 1.5rem 0 0.6rem;
+    }
+    h3 {
+      font-size: 1.15rem;
+      line-height: 1.3;
+      font-weight: 600;
+      margin: 0.2rem 0 0.4rem;
+    }
+    h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin: 0.8rem 0 0.3rem;
+    }
+    p { margin: 0.4rem 0; }
+    .lede { margin-bottom: 1rem; max-width: 40rem; }
+    .hint, .muted { color: var(--muted); }
+    .hint { font-size: 0.85rem; line-height: 1.4; }
+    .hero-cta { margin: 1rem 0 0.4rem; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 1rem 1.1rem;
+    }
+    .lead-card { border: 2px solid var(--ink); padding: 1.25rem 1.3rem; }
+    .pills { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0 0 0.5rem; }
+    .pill {
+      display: inline-block;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      padding: 0.15rem 0.6rem;
+      border: 1px solid var(--line);
+      color: var(--muted);
+    }
+    .pill.lead { border-color: var(--ink); color: var(--ink); }
+    .price {
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+      margin: 0.3rem 0 0.15rem;
+    }
+    .grid { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+    ul { margin: 0.3rem 0 0.6rem; padding-left: 1.2rem; }
+    li { margin: 0.15rem 0; }
+    .steps { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+    .steps li {
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 1rem 1.1rem 1rem 3rem;
+      margin: 0 0 0.75rem;
+      position: relative;
+    }
+    .steps li::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      left: 1rem;
+      top: 1rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--brick);
+    }
+    .table-wrap { overflow-x: auto; margin: 0.6rem 0 0.8rem; }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      background: var(--card);
+      font-variant-numeric: tabular-nums;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 0.45rem 0.6rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { color: var(--muted); font-weight: 600; font-size: 0.9rem; }
+    .half { color: var(--navy); }
+    .first { color: var(--pine); font-weight: 700; }
+    .faq { margin: 0.8rem 0; }
+    .faq h3 { font-size: 1rem; margin: 0.9rem 0 0.25rem; }
+    .close {
+      margin: 2rem 0 0;
+      padding: 1.25rem 1.3rem;
+      background: var(--card);
+      border: 2px solid var(--brick);
+    }
+    .close h2 { margin-top: 0; }
+    footer.site {
+      margin: 2rem auto 0;
+      padding: 1.5rem 1.25rem 2.5rem;
+      border-top: 1px solid var(--line);
+      font-size: 0.8rem;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+    footer.site .wrap { padding: 0; }
+    @media (min-width: 800px) {
+      .grid.two { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 719px) {
+      nav { width: 100%; }
+      h1 { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site wrap">
+    <a class="logo" href="#top">KickedOpen</a>
+    <nav aria-label="Page">
+      <a href="#operations">Operations</a>
+      <a href="#content-system">Content System</a>
+      <a href="#booked-call">Booked-Call</a>
+      <a class="btn btn-nav" href="https://cal.com/kickedopen">Book a call</a>
+    </nav>
+  </header>
+
+  <main id="top" class="wrap">
+    <h1>Your booking link, chat and site, checked weekly.</h1>
+    <p class="lede">KickedOpen checks the pages your customers use to reach you every week, and tells you in writing what broke and what we fixed. If you don’t have a website, we build you a one-page site, included once you sign Operations.</p>
+    <p>Operations is the lead offer. Content System and Booked-Call are also available. We don’t have a client result to show yet, so we won’t invent one.</p>
+    <p class="hero-cta"><a class="btn" href="https://cal.com/kickedopen">Book a call</a></p>
+    <p class="hint">A 30-minute call at cal.com/kickedopen, Monday–Friday, 9:00 a.m.–5:00 p.m. Pacific.</p>
+
+    <h2>The retainers</h2>
+    <p class="muted">Three monthly retainers for local businesses and small service teams. Each month is billed in two halves, listed with each offer.</p>
+
+    <article id="operations" class="card lead-card">
+      <div class="pills">
+        <span class="pill lead">Lead offer</span>
+        <span class="pill">1 month, then month to month</span>
+      </div>
+      <h3>Operations: your booking link, chat and site, checked weekly</h3>
+      <p class="price">$750 per month</p>
+      <p class="hint">Paid in two halves: $375 before the month starts (before kickoff for month 1), and $375 before the second two weeks begin.</p>
+      <p>For a local business or small service team that takes bookings, calls or walk-ins, and either has no website or has one nobody checks. You want someone to notice a dead booking link before a customer does.</p>
+      <p><strong>The outcome:</strong> every agreed booking, chat and site URL gets a pass or fail each week. Fails are logged within one business day. You get one monthly report listing every check, every problem, every fix and anything still open.</p>
+      <h4>Every week</h4>
+      <ul>
+        <li>One check of each agreed URL: does the page load, does the booking page open, does the chat widget show (if you have one).</li>
+        <li>A written check log in your shared folder.</li>
+        <li>Small fixes inside your tools, done or escalated with an owner and a date.</li>
+        <li>A 30-minute check-in call.</li>
+      </ul>
+      <h4>Every month</h4>
+      <ul>
+        <li>One monthly report: checks, problems, fixes, open items.</li>
+        <li>A punch list of bigger fixes we found that sit outside this retainer. No price unless you ask.</li>
+      </ul>
+      <h4>Once you sign (month 1)</h4>
+      <ul>
+        <li>A systems map: your tools, URLs, who owns each, and who can approve a change.</li>
+        <li>Your finished one-page site, if you don’t have one. Built only from facts you confirm. It goes live on your own hosting account only after you OK the final page in writing.</li>
+      </ul>
+      <p class="hint">Not included: a full redesign or multi-page build; hosting, domain or registrar bills (those stay on your own card); paid ads, SEO campaigns or link building; round-the-clock monitoring or an uptime percentage; sending emails, posts or messages for you; guaranteed bookings, traffic or rankings.</p>
+    </article>
+
+    <div class="grid two" style="margin-top:1rem">
+      <article id="content-system" class="card">
+        <div class="pills">
+          <span class="pill">3-month first term, then month to month</span>
+        </div>
+        <h3>Content System: approved content every month, from what you already say</h3>
+        <p class="price">$1,500 per month</p>
+        <p class="hint">Paid in two halves: $750 before the month starts (before kickoff for month 1), and $750 before the second two weeks begin.</p>
+        <p>For a founder, coach, shop owner or small agency that can talk through an idea, but doesn’t have time to turn it into a steady weekly batch.</p>
+        <p>Each month you get 2 long-form pieces, 6 Shorts and 4 text posts, and you approve every one before it goes anywhere. Each piece scores 80 or higher on our 100-point quality check before you see it. Views and followers are reported when you share access. They’re not promised.</p>
+        <h4>What you get</h4>
+        <ul>
+          <li>A weekly idea list in your words, drafts you review, and a 30-minute check-in to approve, cut or swap.</li>
+          <li>2 long-form pieces written from a brain dump with you. Each can also become a long video script if you record.</li>
+          <li>6 Shorts cut from video you own, each with a title and an opening line.</li>
+          <li>4 text posts for the channel you pick (X, LinkedIn or a blog excerpt).</li>
+          <li>A score sheet for every piece and one monthly report.</li>
+        </ul>
+        <p>Your face and your own voice stay front and center. If a piece uses realistic AI-made footage or AI-made music, it gets YouTube’s <a href="https://support.google.com/youtube/answer/14328491">AI use label</a>, as those disclosure rules require. AI help with outlines, scripts and captions does not need the label. We use only music and footage you own or have a license for.</p>
+        <p class="hint">Not included: posting or scheduling without your OK on that exact piece; film crews or new shoots; copying anyone else’s videos, ads or music; comment replies or running your inbox; paid ads or a full SEO program; guaranteed views, followers or sales.</p>
+      </article>
+
+      <article id="booked-call" class="card">
+        <div class="pills">
+          <span class="pill">3-month first term, then month to month</span>
+        </div>
+        <h3>Booked-Call: a live booking path and 15 outreach drafts a week</h3>
+        <p class="price">$2,500 per month</p>
+        <p class="hint">Paid in two halves: $1,250 before the month starts (before kickoff for month 1), and $1,250 before the second two weeks begin.</p>
+        <p>For a service business with a clear offer that can take 15- or 30-minute calls. You know who you want to talk to. Follow-up keeps slipping, and your booking link isn’t doing its job.</p>
+        <p>We set up a booking path that works and write 15 outreach drafts a week for the people you name. Nothing goes out until you approve that exact message. We report the calls that actually happen. We don’t promise a number.</p>
+        <h4>What you get</h4>
+        <ul>
+          <li>15 outreach drafts a week for people or a segment you name, each ending in a link to book a call.</li>
+          <li>A follow-up list of everyone you’ve talked to in the last 30 days, each with a next-action date.</li>
+          <li>Short fact sheets on the people you target, built from their own public pages, each fact linked and dated.</li>
+          <li>A 30-minute check-in to approve what goes out next, and one monthly pipeline report.</li>
+          <li>In month 1: your booking path on your own calendar tool (up to 3 call types, with confirmations), an intake path, and a reply script you can paste when someone answers.</li>
+        </ul>
+        <p>Drafts sit in your shared folder. You approve a message by name, and it goes out from your own email or account. Email outreach starts only once your business postal address and an opt-out line are in the footer. We don’t make AI-voice or cloned-voice calls. The FCC <a href="https://www.fcc.gov/document/fcc-makes-ai-generated-voices-robocalls-illegal">treats AI-generated voices as “artificial”</a> under the TCPA, so any calls are made by you, in your own voice.</p>
+        <p class="hint">Not included: sending for you without your OK on each message; bought lead lists or scraped listing data; cold-email sending setups; paid ads; running your sales calls; a guaranteed number of meetings, or pay-per-meeting billing.</p>
+      </article>
+    </div>
+
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li>
+        <strong>Book a 30-minute call.</strong>
+        Bring the links your customers use to reach you, or one video or a short list of people you’d like to talk to. Start with Operations so the booking link and site are checked weekly. Add Content System or Booked-Call if that work is a fit.
+      </li>
+      <li>
+        <strong>Kickoff after the first half is paid.</strong>
+        Everything lives in your accounts. You invite us with a staff or collaborator role, for example a <a href="https://support.google.com/webmasters/answer/7687615">Search Console user</a> instead of an owner login. 2FA stays on. We never ask for a password. Tool bills stay on your own card.
+      </li>
+      <li>
+        <strong>Weekly work you can see.</strong>
+        We do the agreed checks or drafts, and we meet for 30 minutes on the same weekday where we can. You approve, in writing, any message, post or page before it goes out. Silence or “looks good” is not an approval.
+      </li>
+      <li>
+        <strong>A monthly report, then the next month.</strong>
+        You get one report of what was checked, drafted, approved and still open. No work starts on a half that hasn’t been paid.
+      </li>
+    </ol>
+
+    <h2>Term and payment</h2>
+    <p>Operations is 1 month, then month to month. Content System and Booked-Call have a 3-month first term, then month to month. Each month is billed in two halves: 50% before the month starts (before kickoff for month 1), and 50% before the second two weeks of that month begin. No work starts on a half that hasn’t been paid.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Retainer</th>
+            <th>First term</th>
+            <th>Monthly fee</th>
+            <th>Each half</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Operations</strong> (lead offer)</td>
+            <td>1 month, then month to month</td>
+            <td><span class="first">$750</span></td>
+            <td class="half">$375</td>
+          </tr>
+          <tr>
+            <td>Content System</td>
+            <td>3 months, then month to month</td>
+            <td><span class="first">$1,500</span></td>
+            <td class="half">$750</td>
+          </tr>
+          <tr>
+            <td>Booked-Call</td>
+            <td>3 months, then month to month</td>
+            <td><span class="first">$2,500</span></td>
+            <td class="half">$1,250</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">Terms shared before signing.</p>
+
+    <h2>Questions</h2>
+    <div class="faq">
+      <h3>Do you fix things, or just report them?</h3>
+      <p>In Operations, small fixes inside your tools are part of the weekly work. Bigger jobs go on the punch list for you to decide.</p>
+      <h3>Is the website really included?</h3>
+      <p>Yes, once you sign Operations, if you don’t already have a site. Before that, we may show you a free draft so you can see the idea. It never goes live without your written OK.</p>
+      <h3>Can I stop after the first month?</h3>
+      <p>Operations is one month to start, then month to month. Content System and Booked-Call have a 3-month first term, then month to month. Full terms are shared before signing.</p>
+      <h3>Will you post or send messages for me?</h3>
+      <p>Only the exact pieces or messages you approve, on your own accounts. We don’t post or send without that OK.</p>
+      <h3>Do you guarantee meetings, views or bookings?</h3>
+      <p>No. We report the work we did and the calls, views or bookings that actually happened when you share access.</p>
+    </div>
+
+    <section class="close" id="book" aria-labelledby="book-title">
+      <h2 id="book-title">Book a 30-minute call</h2>
+      <p>Bring the links your customers use to reach you. If you’re looking at Content System, bring one long video or voice memo. If you’re looking at Booked-Call, bring your offer in one sentence and a list of 15 people you’d like to talk to.</p>
+      <p class="hero-cta"><a class="btn" href="https://cal.com/kickedopen">Book a call</a></p>
+      <p class="hint">cal.com/kickedopen · Monday–Friday, 9:00 a.m.–5:00 p.m. Pacific.</p>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <p>KickedOpen. Terms shared before signing.</p>
+    </div>
+  </footer>
+</body>
+</html>
