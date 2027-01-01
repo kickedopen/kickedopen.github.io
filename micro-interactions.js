@@ -1,4 +1,4 @@
-// KickedOpen micro-interactions — self-hosted, no dependencies
+// KickedOpen micro-interactions v4.1 — self-hosted, no dependencies
 (() => {
  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
  const pointer = window.matchMedia("(hover:hover) and (pointer:fine)");
@@ -46,12 +46,10 @@
  // 3. Full-width fill
  $$("#klypkut a.btn-ko:not(.ghost)").forEach(el=>{
    el.classList.add("mi-square-fill");
-   if(true) {
-     const label=document.createElement("span");
-     label.className="mi-sf-label";
-     label.textContent=el.textContent.trim();
-     el.replaceChildren(label);
-   }
+   const label=document.createElement("span");
+   label.className="mi-sf-label";
+   label.textContent=el.textContent.trim();
+   el.replaceChildren(label);
    el.append(span("mi-fill-arrow","→"));
  });
 
@@ -96,27 +94,39 @@
    el.append(badge);
  });
 
- // 6. Closing brackets
- $$(".price-card.lead").forEach(el=>{
+ // 6. Closing brackets — moved from tall lead card to compact #studio primary CTA.
+ $$("#studio a.btn-ko:not(.ghost)").forEach(el=>{
    el.classList.add("mi-brackets");
    if(!el.matches("a,button,[tabindex]") && !el.querySelector("a,button,[tabindex]")) el.setAttribute("tabindex","0");
    ["tl","tr","bl","br"].forEach(pos=>el.append(span("mi-br mi-br-"+pos)));
  });
 
  // 7. Copy button expands toward the left; its right edge stays fixed.
+ // Respects data-default-label / data-sent-label, shows copied address, and adds selectable fallback if clipboard fails.
  $$(".mi-to-sent").forEach(btn=>{
-   const defaultLabel="Copy email";
-   const sentLabel="Email copied";
    const value=btn.getAttribute("data-copy")||"klypkut@gmail.com";
+   const defaultLabel=(btn.getAttribute("data-default-label")||btn.textContent||"Copy email").trim();
+   const rawSent=(btn.getAttribute("data-sent-label")||"Copied").trim();
+   const sentLabel=rawSent.includes(value)?rawSent:`${rawSent} · ${value}`;
    btn.innerHTML='<span class="mi-sent-icon" aria-hidden="true"><svg class="mi-sent-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg><svg class="mi-sent-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.4l3.1 3.1 6.5-6.8"/></svg></span><span class="mi-sent-label"></span>';
    const label=btn.querySelector(".mi-sent-label");
    label.textContent=defaultLabel;
    const slot=document.createElement("span");
    slot.className="mi-sent-slot";
    btn.before(slot);slot.append(btn);
+   const fallbackWrap=document.createElement("span");
+   fallbackWrap.className="mi-copy-fallback";
+   fallbackWrap.hidden=true;
+   const fallbackInput=document.createElement("input");
+   fallbackInput.type="text";
+   fallbackInput.readOnly=true;
+   fallbackInput.value=value;
+   fallbackInput.setAttribute("aria-label","Email address to copy");
+   fallbackWrap.append(fallbackInput);
+   slot.after(fallbackWrap);
    const status=document.createElement("span");
    status.className="mi-sr";status.setAttribute("role","status");status.setAttribute("aria-live","polite");
-   slot.after(status);
+   fallbackWrap.after(status);
 
    let timer=null, animation=null, busy=false;
    let widths={start:0,end:0};
@@ -147,13 +157,15 @@
      const to=sent?widths.end:widths.start;
      btn.style.width=to+"px";
      if(!reduced() && btn.animate) {
+       const maxW=(slot.parentElement.clientWidth||to)+6;
+       const overshoot=Math.min(to+6,maxW);
        animation=btn.animate(
          sent ? [
-           {width:from+"px",offset:0,easing:"cubic-bezier(.2,.7,.4,1)"},
-           {width:Math.min(to+8, slot.parentElement.clientWidth+8)+"px",offset:.65,easing:"ease-in-out"},
+           {width:from+"px",offset:0,easing:"cubic-bezier(.16,1,.3,1)"},
+           {width:overshoot+"px",offset:.58,easing:"cubic-bezier(.34,1.3,.64,1)"},
            {width:to+"px",offset:1}
          ] : [{width:from+"px"},{width:to+"px"}],
-         {duration:400,easing:sent?"linear":"cubic-bezier(.22,1,.36,1)"}
+         {duration:420,easing:sent?"linear":"cubic-bezier(.16,1,.3,1)"}
        );
      }
    }
@@ -179,12 +191,16 @@
      busy=false;
      clearTimeout(timer);
      if(ok) {
+       fallbackWrap.hidden=true;
        setState(true);
-       status.textContent="Email address copied";
+       status.textContent="Email address copied: "+value;
+       timer=setTimeout(()=>{setState(false);status.textContent="";},2600);
      } else {
-       status.textContent="Could not copy. Email address: "+value;
+       fallbackWrap.hidden=false;
+       fallbackInput.focus({preventScroll:true});
+       fallbackInput.select();
+       status.textContent="Clipboard unavailable. Select and copy: "+value;
      }
-     timer=setTimeout(()=>{setState(false);status.textContent="";},2400);
    });
    layout();
    window.addEventListener("resize",layout,{passive:true});
@@ -213,7 +229,6 @@
        if(i!==index || !hop && opts.stopHop) it.classList.remove("is-hopping");
      });
      if(instant) pill.style.transition="none";
-     // offset positions are relative to the positioned group.
      let x=0,y=0,node=item;
      while(node && node!==group){x+=node.offsetLeft;y+=node.offsetTop;node=node.offsetParent;}
      if(node!==group){
@@ -247,7 +262,6 @@
    return {update,get active(){return active;}};
  }
 
- 
  // 8. Retainer offer board
  const grid=document.querySelector(".console-grid");
  if(grid){
@@ -258,17 +272,14 @@
        it.setAttribute("role","button");it.setAttribute("tabindex","0");
        it.setAttribute("aria-pressed",String(i===0));
        const select=()=>{
-         items.forEach((other,j)=>other.setAttribute("aria-pressed",String(i===j)));
+         items.forEach((el,j)=>el.setAttribute("aria-pressed",String(j===i)));
          selection.update(i,{hop:true,show:true});
        };
        it.addEventListener("click",select);
-       it.addEventListener("keydown",e=>{
-         if(e.key==="Enter"||e.key===" "){e.preventDefault();select();}
-       });
+       it.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select();}});
      });
    }
  }
- 
 
  // 9. FAQ height animation
  const faq=document.querySelector("#questions .faq-ko");
@@ -314,7 +325,6 @@
      sync();setHeight(true);
      btn.addEventListener("click",()=>{
        const open=btn.getAttribute("aria-expanded")!=="true";
-       // Start from the current height if the previous animation is still running.
        panel.style.height=panel.getBoundingClientRect().height+"px";
        void panel.offsetHeight;
        btn.setAttribute("aria-expanded",String(open));
@@ -333,17 +343,16 @@
  }
 
  // 10. Pen underline
- $$(".site-nav a, .practice-footer a, a.footer-mail").forEach(a=>a.classList.add("mi-pen-link"));
+ $$(".site-header nav a, .site-footer a").forEach(a=>a.classList.add("mi-pen-link"));
 
- // 11. Cursor ring
+ // 11. Dual-stroke 28px cursor ring
  {
    const ring=document.createElement("div");
    ring.className="mi-cursor-ring";ring.setAttribute("aria-hidden","true");
-   const svg=svgEl("svg",{viewBox:"0 0 32 32"});
-   // The circle begins at 3 o'clock. Offsetting by 25 starts at 12 o'clock;
-   // 75% of the circle ends at 9 o'clock, leaving the upper-left quadrant open.
-   const circle=svgEl("circle",{cx:16,cy:16,r:14,pathLength:100});
-   svg.append(circle);ring.append(svg);
+   const svg=svgEl("svg",{viewBox:"0 0 28 28"});
+   const outer=svgEl("circle",{"class":"mi-cr-outer",cx:14,cy:14,r:12,pathLength:100});
+   const inner=svgEl("circle",{"class":"mi-cr-inner",cx:14,cy:14,r:12,pathLength:100});
+   svg.append(outer,inner);ring.append(svg);
    let mx=-100,my=-100,rx=-100,ry=-100,visible=false,raf=0;
    const targets='a,button,[role="button"],.price-card,.facade,.mi-lift-tilt,.mi-brackets';
    const enabled=()=>pointer.matches&&!reduced();
