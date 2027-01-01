@@ -441,8 +441,8 @@ html.motion-reduce .door-shards{display:none}
 @keyframes ksTick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .kick-world .doorway,.kick-world .boot-strike,.kick-world .impact{z-index:5}
 .kick-world .doorway{z-index:3}
-@media (min-width:768px) and (max-width:1180px){.ks-left{width:12rem}.ks-list li{font-size:.85rem}.ks-right{width:16rem}.ks-caps span{font-size:1.15rem}.ks-stills figure:nth-child(1),.ks-stills figure:nth-child(2){width:6.6rem}}
-@media (max-width:767px){
+@media (min-width:1024px) and (max-width:1180px){.ks-left{width:12rem}.ks-list li{font-size:.85rem}.ks-right{width:16rem}.ks-caps span{font-size:1.15rem}.ks-stills figure:nth-child(1),.ks-stills figure:nth-child(2){width:6.6rem}}
+@media (max-width:1023px){
  .ks-giant{top:62%;font-size:34vw;-webkit-text-stroke-width:1px}
  .ks-left,.ks-right{display:none}
  .ks-ticker{bottom:4.2rem}
@@ -497,4 +497,54 @@ html.motion-reduce .kick-room .doorway,html.motion-reduce .kick-room .boot-strik
 @media (max-width:767px){
  .kick-stage .ks-mcaps{display:flex}
 }
+@media (min-width:768px) and (max-width:1023px){
+ .kick-stage .ks-mcaps{display:none}
+ .kick-room .doorway{left:50%}
+}
 .ks-mcaps{display:none;position:absolute;left:0;right:0;bottom:6.6rem;flex-direction:column;align-items:center;gap:.4rem;z-index:2}
+/* === QA v4.4 FIXES (2027-01-01) === */
+/* Anchor scroll clearance under sticky header */
+section[id], article[id], #services, #retainers, #klypkut, #book { scroll-margin-top: 84px; }
+
+/* Footer clearance above fixed consent bar */
+.site-footer, footer { padding-bottom: 4.75rem !important; }
+
+/* Offer board mobile text wrapping & safe padding */
+.console-grid > div { min-width: 0; }
+.console-grid > div p { overflow-wrap: anywhere; word-break: break-word; }
+@media (max-width: 480px) {
+  .console-grid { gap: .55rem; padding: .65rem; }
+  .console-grid > div { padding: .65rem; }
+  .console-grid > div p { font-size: .78rem; line-height: 1.3; }
+  .console-grid strong { font-size: 1.25rem; }
+}
+
+/* Missing mockup styles: 03 CRM tabs */
+.mk-tabs { display: inline-flex; align-items: center; gap: .45rem; margin-left: auto; font-size: .64rem; color: #8ea3c8; }
+.mk-tabs b { color: #f3e6c8; background: #19253f; border: 1px solid #2f4370; padding: .12rem .45rem; border-radius: 6px; font-weight: 600; }
+.mk-tabs span { padding: .12rem .3rem; }
+
+/* Missing mockup styles: 04 PM owners chips */
+.pm-chips { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .2rem; }
+.pm-chips i { font-style: normal; font-size: .62rem; padding: .14rem .42rem; border-radius: 6px; border: 1px solid #2f4370; background: #121c30; color: #cfd8ea; }
+
+/* Missing mockup styles: 06 Music vocal chain chips */
+.daw-chain { display: flex; flex-wrap: wrap; gap: .25rem; margin-top: .35rem; justify-content: center; }
+.daw-chain .mk-k { width: 100%; text-align: center; margin-bottom: .1rem; }
+.daw-chain i { font-style: normal; font-size: .58rem; padding: .1rem .34rem; border-radius: 5px; border: 1px solid #2f4370; background: #121c30; color: #cfd8ea; }
+
+/* Missing mockup styles: 08 UGC Ads strip */
+.ugc-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem .65rem; margin-top: .65rem; padding-top: .55rem; border-top: 1px solid #22304c; font-size: .66rem; color: #cfd8ea; }
+.ugc-strip > span { display: flex; align-items: baseline; gap: .35rem; flex-wrap: wrap; line-height: 1.3; }
+.ugc-strip b { color: #ffd83d; font-size: .6rem; text-transform: uppercase; letter-spacing: .08em; }
+
+/* Missing mockup styles: 09 Ads creative tests & funnel */
+.ads-fill { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem; margin-top: .55rem; padding-top: .55rem; border-top: 1px solid #22304c; }
+@media (max-width: 767px) { .ads-fill { grid-template-columns: 1fr; } }
+.af { display: flex; flex-direction: column; gap: .3rem; background: #0c1322; border: 1px solid #1e2c48; border-radius: 10px; padding: .5rem .55rem; }
+.af small { font-size: .58rem; color: #7e94bc; margin-top: auto; }
+.af-row { display: flex; justify-content: space-between; align-items: center; gap: .45rem; font-size: .62rem; color: #cfd8ea; }
+.af-row b { font-weight: 600; color: #e8eef8; }
+.af-row em { font-style: normal; font-size: .58rem; color: #ffd83d; white-space: nowrap; }
+.af-fun { display: flex; flex-direction: column; gap: .25rem; }
+.af-fun span { display: block; font-size: .6rem; padding: .14rem .4rem; border-radius: 5px; background: rgba(61,139,255,.16); border: 1px solid rgba(61,139,255,.35); color: #e4ecf8; white-space: nowrap; }

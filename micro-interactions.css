@@ -173,3 +173,17 @@ html body .mi-lift-tilt:has(:focus-visible) { translate:0 -3px!important;box-sha
  html body .mi-letter-roll .mi-lr-track > span:last-child { opacity:0!important; }
  html body .mi-lt-badge,html body .mi-lt-badge > span,html body .mi-br { transform:none!important; }
 }
+
+/* === QA v4.4 FIXES === */
+/* Place Selected pill cleanly inside top-right of Offer Board card so it never overlaps row above on 2x2 mobile grid */
+.console-grid .mi-hop-item .mi-selected {
+  top: .45rem;
+  right: .45rem;
+  left: auto;
+  transform: scale(.85);
+  transform-origin: right top;
+}
+.console-grid .mi-hop-item.is-active .mi-selected {
+  transform: scale(1);
+}
+.mi-cursor-ring.is-hover { opacity: .6; }
