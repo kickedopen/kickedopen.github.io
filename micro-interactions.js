@@ -104,7 +104,7 @@
  // 7. Copy button expands toward the left; its right edge stays fixed.
  // Respects data-default-label / data-sent-label, shows copied address, and adds selectable fallback if clipboard fails.
  $$(".mi-to-sent").forEach(btn=>{
-   const value=btn.getAttribute("data-copy")||"klypkut@gmail.com";
+   const value=btn.getAttribute("data-copy")||"kickedopen@gmail.com";
    const defaultLabel=(btn.getAttribute("data-default-label")||btn.textContent||"Copy email").trim();
    const rawSent=(btn.getAttribute("data-sent-label")||"Copied").trim();
    const sentLabel=rawSent.includes(value)?rawSent:`${rawSent} · ${value}`;
