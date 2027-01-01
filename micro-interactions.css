@@ -19,6 +19,9 @@
 .mi-lr-track { display:flex;flex-direction:column;transition:transform .4s var(--mi-out);transition-delay:var(--mi-delay,0ms); }
 .mi-lr-track > span:first-child { transition:opacity .14s ease; }
 .mi-lr-track > span:last-child { transition:opacity .14s ease .06s; }
+/* v4.3/v3.3: per-letter opacity stagger follows each letter's --mi-delay */
+.mi-lr-track > span:first-child { transition-delay: var(--mi-delay, 0ms); }
+.mi-lr-track > span:last-child { transition-delay: calc(var(--mi-delay, 0ms) + 60ms); }
 .mi-lr-track > span { display:block;height:1.12em;line-height:1.12em; }
 /* outgoing copy fades as it rolls out; incoming copy starts transparent and fades in */
 .mi-letter-roll .mi-lr-track > span:last-child { opacity:0; }

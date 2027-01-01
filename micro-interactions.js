@@ -158,16 +158,36 @@
      btn.style.width=to+"px";
      if(!reduced() && btn.animate) {
        const spring=getComputedStyle(document.documentElement).getPropertyValue("--mi-spring").trim()||"ease-out";
-       const maxW=(slot.parentElement.clientWidth||to)+6;
-       const overshoot=Math.min(to+6,maxW);
-       animation=btn.animate(
-         sent ? [
-           {width:from+"px",offset:0,easing:spring},
-           {width:overshoot+"px",offset:.58,easing:spring},
-           {width:to+"px",offset:1}
-         ] : [{width:from+"px"},{width:to+"px"}],
-         {duration:460,easing:sent?"linear":spring}
-       );
+      // v4.3/v3.3: one spring segment; cap the spring's 16.8% overshoot at 6px (0 if the sent button already fills its row)
+      // and at the room left of the button inside the viewport / its container, so it never clips or covers a sibling.
+      const delta=to-from;
+      let budget=to>=(slot.parentElement.clientWidth||to)-1?0:6;
+      if(sent && delta>0){
+        const rect=btn.getBoundingClientRect();
+        const par=slot.parentElement, pr=par.getBoundingClientRect(), pcs=getComputedStyle(par);
+        // room is measured to the viewport edge (the slot doesn't clip), minus a 2px margin
+        let leftLimit=2;
+        for(let a=par;a&&a!==document.body;a=a.parentElement){const ox=getComputedStyle(a).overflowX;if(ox!=="visible"){leftLimit=Math.max(leftLimit,a.getBoundingClientRect().left+2) /* overflow clips at the padding edge, so the padding area is usable */;break;}}
+        let room=rect.right-leftLimit-to;
+        for(const sib of par.children){
+          if(sib===slot||sib===fallbackWrap||sib===status||sib.contains(slot)) continue;
+          const sb=sib.getBoundingClientRect();
+          if(sb.width>2 && sb.height>2 && sb.right<=rect.right+0.5 && sb.bottom>rect.top && sb.top<rect.bottom) room=Math.min(room,rect.right-sb.right-4);
+        }
+        budget=Math.max(0,Math.min(budget,room));
+      }
+      const widthSpring=sent && delta>0 && spring.startsWith("linear(")
+        ? spring.replace(/^linear\(|\)$/g,"").split(",").map(part=>{
+            const bits=part.trim().split(/\s+/);
+            const n=Number(bits[0]);
+            bits[0]=String(n>1?+(1+(n-1)*Math.min(1,budget/(0.168*delta))).toFixed(4):n);
+            return bits.join(" ");
+          })
+        : null;
+      animation=btn.animate(
+        [{width:from+"px"},{width:to+"px"}],
+        {duration:460,easing:widthSpring?"linear("+widthSpring.join(",")+")":spring}
+      );
      }
    }
    async function fallbackCopy() {
