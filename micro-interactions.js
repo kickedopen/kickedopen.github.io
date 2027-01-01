@@ -157,15 +157,16 @@
      const to=sent?widths.end:widths.start;
      btn.style.width=to+"px";
      if(!reduced() && btn.animate) {
+       const spring=getComputedStyle(document.documentElement).getPropertyValue("--mi-spring").trim()||"ease-out";
        const maxW=(slot.parentElement.clientWidth||to)+6;
        const overshoot=Math.min(to+6,maxW);
        animation=btn.animate(
          sent ? [
-           {width:from+"px",offset:0,easing:"cubic-bezier(.16,1,.3,1)"},
-           {width:overshoot+"px",offset:.58,easing:"cubic-bezier(.34,1.3,.64,1)"},
+           {width:from+"px",offset:0,easing:spring},
+           {width:overshoot+"px",offset:.58,easing:spring},
            {width:to+"px",offset:1}
          ] : [{width:from+"px"},{width:to+"px"}],
-         {duration:420,easing:sent?"linear":"cubic-bezier(.16,1,.3,1)"}
+         {duration:460,easing:sent?"linear":spring}
        );
      }
    }
@@ -310,25 +311,51 @@
      if(!panel)return;
      const inner=panel.querySelector(".mi-acc-panel-inner");
      panel.hidden=false;
+     // Closed panels use hidden="until-found" so browser find-in-page can reach the answer;
+     // beforematch opens the panel. Height animation is kept for click open/close.
+     let hideTimer=null;
+     const hideClosed=()=>{
+       hideTimer=null;
+       if(btn.getAttribute("aria-expanded")!=="true") panel.setAttribute("hidden","until-found");
+     };
      const sync=()=>{
        const open=btn.getAttribute("aria-expanded")==="true";
        panel.classList.toggle("is-open",open);
-       panel.inert=!open;
+       panel.inert=false; // v4.2: inert blocks find-in-page; closed panels are hidden with hidden="until-found" instead
        panel.setAttribute("aria-hidden",String(!open));
+       clearTimeout(hideTimer);hideTimer=null;
+       if(open) panel.removeAttribute("hidden");
      };
+     const scheduleHide=instant=>{
+       if(btn.getAttribute("aria-expanded")==="true") return;
+       if(instant||reduced()){hideClosed();return;}
+       hideTimer=setTimeout(hideClosed,420);
+     };
+     panel.addEventListener("transitionend",e=>{
+       if(e.target===panel && e.propertyName==="height" && btn.getAttribute("aria-expanded")!=="true"){clearTimeout(hideTimer);hideClosed();}
+     });
+     panel.addEventListener("beforematch",()=>{
+       clearTimeout(hideTimer);hideTimer=null;
+       panel.removeAttribute("hidden");
+       btn.setAttribute("aria-expanded","true");
+       sync();setHeight(true);
+     });
      const setHeight=instant=>{
        const open=btn.getAttribute("aria-expanded")==="true";
        if(instant) panel.style.transition="none";
        panel.style.height=open?inner.scrollHeight+"px":"0px";
        if(instant){void panel.offsetHeight;panel.style.transition="";}
      };
-     sync();setHeight(true);
+     sync();setHeight(true);hideClosed();
      btn.addEventListener("click",()=>{
        const open=btn.getAttribute("aria-expanded")!=="true";
+       clearTimeout(hideTimer);hideTimer=null;
+       panel.removeAttribute("hidden");
        panel.style.height=panel.getBoundingClientRect().height+"px";
        void panel.offsetHeight;
        btn.setAttribute("aria-expanded",String(open));
        sync();setHeight(reduced());
+       scheduleHide(reduced());
      });
      if("ResizeObserver" in window){
        let last=0;

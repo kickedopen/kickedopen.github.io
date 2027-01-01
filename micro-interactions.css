@@ -15,9 +15,13 @@
 /* 2. Letter roll */
 .mi-letter-roll { position:relative; }
 .mi-lr-wrap { display:inline-flex;align-items:center;pointer-events:none;white-space:pre; }
-.mi-lr-char { display:inline-block;overflow:hidden;height:1.15em;line-height:1.15em;vertical-align:middle; }
+.mi-lr-char { display:inline-block;overflow:hidden;height:1.12em;line-height:1.12em;vertical-align:middle;clip-path:inset(0); }
 .mi-lr-track { display:flex;flex-direction:column;transition:transform .4s var(--mi-out);transition-delay:var(--mi-delay,0ms); }
-.mi-lr-track > span { display:block;height:1.15em;line-height:1.15em; }
+.mi-lr-track > span:first-child { transition:opacity .14s ease; }
+.mi-lr-track > span:last-child { transition:opacity .14s ease .06s; }
+.mi-lr-track > span { display:block;height:1.12em;line-height:1.12em; }
+/* outgoing copy fades as it rolls out; incoming copy starts transparent and fades in */
+.mi-letter-roll .mi-lr-track > span:last-child { opacity:0; }
 
 /* 3. Square fill with sheen glint */
 html body .mi-square-fill { position:relative;overflow:hidden;isolation:isolate;transition:color .12s ease .08s,box-shadow .32s var(--mi-out);transform:none; }
@@ -90,7 +94,7 @@ html body a.mi-square-fill.btn-ko { gap:.65rem; }
 .mi-pen-link::after { content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:#3d8bff;transform:scaleX(0);transform-origin:right center;transition:transform .24s var(--mi-in);pointer-events:none; }
 
 /* 11. Dual-stroke 28px cursor ring */
-.mi-cursor-ring { position:fixed;top:0;left:0;width:28px;height:28px;margin:-14px 0 0 -14px;pointer-events:none;z-index:9999;opacity:0;transition:opacity .2s ease;will-change:transform;mix-blend-mode:normal; }
+.mi-cursor-ring { position:fixed;top:0;left:0;width:28px;height:28px;margin:-30px 0 0 -30px;pointer-events:none;z-index:9999;opacity:0;transition:opacity .2s ease;will-change:transform;mix-blend-mode:normal; }
 .mi-cursor-ring.is-visible { opacity:1; }
 .mi-cursor-ring svg { width:100%;height:100%;display:block;overflow:visible;transform:scale(1);transition:transform .18s var(--mi-out); }
 .mi-cursor-ring circle { fill:none;stroke-linecap:round;stroke-dasharray:100 0;stroke-dashoffset:0;transition:stroke-dasharray .18s var(--mi-out),stroke-dashoffset .18s var(--mi-out); }
@@ -104,6 +108,8 @@ html body a.mi-square-fill.btn-ko { gap:.65rem; }
  .mi-arrow-relay:hover .mi-ar-a { transform:translateX(130%);opacity:0; }
  .mi-arrow-relay:hover .mi-ar-b { transform:translateX(0);opacity:1; }
  .mi-letter-roll:hover .mi-lr-track { transform:translateY(-50%); }
+ .mi-letter-roll:hover .mi-lr-track > span:first-child { opacity:0; }
+ .mi-letter-roll:hover .mi-lr-track > span:last-child { opacity:1; }
  html body .mi-square-fill:hover { color:#070b14!important;box-shadow:0 10px 28px rgba(61,139,255,.22); }
  html body .mi-square-fill:hover > * { color:#070b14!important; }
  .mi-square-fill:hover::before { transform:scaleX(1); }
@@ -126,6 +132,8 @@ html body a.mi-square-fill.btn-ko { gap:.65rem; }
 .mi-arrow-relay:focus-visible .mi-ar-a { transform:translateX(130%);opacity:0; }
 .mi-arrow-relay:focus-visible .mi-ar-b { transform:translateX(0);opacity:1; }
 .mi-letter-roll:focus-visible .mi-lr-track { transform:translateY(-50%); }
+.mi-letter-roll:focus-visible .mi-lr-track > span:first-child { opacity:0; }
+.mi-letter-roll:focus-visible .mi-lr-track > span:last-child { opacity:1; }
 html body .mi-square-fill:focus-visible { color:#070b14!important;box-shadow:0 10px 28px rgba(61,139,255,.22); }
 html body .mi-square-fill:focus-visible > * { color:#070b14!important; }
 .mi-square-fill:focus-visible::before { transform:scaleX(1); }
@@ -158,5 +166,7 @@ html body .mi-lift-tilt:has(:focus-visible) { translate:0 -3px!important;box-sha
  }
  html body .mi-lift-tilt { translate:none!important; }
  html body .mi-letter-roll .mi-lr-track { transform:none!important; }
+ html body .mi-letter-roll .mi-lr-track > span:first-child { opacity:1!important; }
+ html body .mi-letter-roll .mi-lr-track > span:last-child { opacity:0!important; }
  html body .mi-lt-badge,html body .mi-lt-badge > span,html body .mi-br { transform:none!important; }
 }
